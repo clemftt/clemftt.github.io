@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Épure — Mode Minimaliste</title>
+  <meta name="description" content="Épure — Boutique de mode minimaliste. Pièces sélectionnées, livraison rapide, retours gratuits."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --cream: #f9f7f4;
+      --charcoal: #1a1a1a;
+      --mid: #6b6b6b;
+      --light: #e8e5e0;
+      --accent: #c9a96e;
+      --accent-dark: #a8883f;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); }
+
+    /* PROMO BAR */
+    .promo-bar { background: var(--charcoal); color: white; text-align: center; padding: 0.55rem 1rem; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; }
+
+    /* NAV */
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 3rem; border-bottom: 0.5px solid var(--light); background: var(--cream); position: sticky; top: 0; z-index: 100; }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; cursor: pointer; }
+    .nav-links a:hover { color: var(--charcoal); }
+    .nav-right { display: flex; gap: 1.4rem; align-items: center; }
+    .nav-right i { font-size: 20px; color: var(--mid); cursor: pointer; transition: color 0.2s; }
+    .nav-right i:hover { color: var(--charcoal); }
+    .cart-wrap { position: relative; }
+    .cart-badge { position: absolute; top: -7px; right: -7px; background: var(--charcoal); color: white; border-radius: 50%; width: 16px; height: 16px; font-size: 9px; display: flex; align-items: center; justify-content: center; font-weight: 500; }
+    .nav-mobile-toggle { display: none; }
+
+    /* HERO */
+    .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 540px; }
+    .hero-left { padding: 5rem 4rem 4rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+    .hero-tag { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 300; line-height: 1.08; margin-bottom: 1.5rem; }
+    .hero-title em { font-style: italic; color: var(--mid); }
+    .hero-sub { font-size: 0.9rem; color: var(--mid); line-height: 1.8; max-width: 360px; margin-bottom: 2.5rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--charcoal); color: white; padding: 0.9rem 2.2rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.2s; font-family: 'DM Sans', sans-serif; text-decoration: none; }
+    .btn-primary:hover { background: #333; }
+    .btn-outline { display: inline-flex; align-items: center; gap: 0.6rem; background: transparent; color: var(--charcoal); padding: 0.9rem 2.2rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid var(--charcoal); cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; margin-left: 1rem; }
+    .btn-outline:hover { background: var(--charcoal); color: white; }
+    .hero-right { background: #e8e4dd; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; min-height: 480px; }
+    .hero-shape { position: absolute; width: 260px; height: 380px; background: #d4cfc7; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .hero-visual { position: relative; z-index: 1; text-align: center; }
+    .hero-visual i { font-size: 6rem; color: #bbb; display: block; }
+    .hero-visual p { font-family: 'Cormorant Garamond', serif; font-size: 0.85rem; color: #aaa; letter-spacing: 0.12em; margin-top: 0.8rem; }
+    .hero-badge { position: absolute; bottom: 2.5rem; right: 2.5rem; background: white; padding: 0.8rem 1.2rem; font-size: 0.72rem; }
+    .hero-badge strong { display: block; font-size: 1.1rem; font-weight: 500; }
+
+    /* SECTIONS */
+    .section { padding: 4rem 3rem; }
+    .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2.5rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; }
+    .see-all { font-size: 0.73rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; cursor: pointer; border: none; background: none; font-family: 'DM Sans', sans-serif; transition: color 0.2s; }
+    .see-all:hover { color: var(--charcoal); }
+
+    /* CATEGORIES */
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+    .cat-card { cursor: pointer; }
+    .cat-img { aspect-ratio: 3/4; background: var(--light); display: flex; align-items: center; justify-content: center; overflow: hidden; transition: transform 0.4s; }
+    .cat-card:hover .cat-img { transform: scale(1.03); }
+    .cat-img i { font-size: 2.5rem; color: #bbb; }
+    .cat-label { margin-top: 0.9rem; }
+    .cat-name { font-size: 0.88rem; font-weight: 500; }
+    .cat-count { font-size: 0.75rem; color: var(--mid); margin-top: 3px; }
+
+    /* PRODUCTS */
+    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .prod-card { cursor: pointer; }
+    .prod-img { aspect-ratio: 3/4; background: var(--light); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .prod-card:hover .prod-img .prod-overlay { bottom: 0; }
+    .prod-img i { font-size: 3.5rem; color: #ccc; }
+    .prod-badge-el { position: absolute; top: 1rem; left: 1rem; background: var(--charcoal); color: white; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; }
+    .prod-badge-el.sale { background: var(--accent); }
+    .prod-overlay { position: absolute; bottom: -4rem; left: 0; right: 0; padding: 0.9rem; background: white; transition: bottom 0.3s ease; display: flex; gap: 0.6rem; }
+    .prod-btn { flex: 1; padding: 0.65rem; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--charcoal); background: var(--charcoal); color: white; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+    .prod-btn:hover { background: #333; }
+    .prod-btn.wish { background: transparent; color: var(--charcoal); flex: 0 0 42px; display: flex; align-items: center; justify-content: center; }
+    .prod-btn.wish:hover, .prod-btn.wish.active { background: #fee; border-color: #e24b4a; color: #e24b4a; }
+    .prod-info { padding: 1rem 0 0; }
+    .prod-brand { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.35rem; }
+    .prod-name { font-size: 0.9rem; margin-bottom: 0.5rem; }
+    .prod-price { display: flex; align-items: center; gap: 0.7rem; }
+    .price-new { font-size: 0.95rem; font-weight: 500; }
+    .price-old { font-size: 0.85rem; color: var(--mid); text-decoration: line-through; }
+    .prod-stars { display: flex; gap: 2px; margin-top: 0.4rem; }
+    .prod-stars i { font-size: 11px; color: var(--accent); }
+
+    /* BANNER */
+    .banner { margin: 0 3rem 4rem; background: var(--charcoal); color: white; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .banner-left { padding: 4.5rem 3.5rem; }
+    .banner-tag { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; }
+    .banner-title { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; line-height: 1.1; margin-bottom: 1.2rem; }
+    .banner-sub { font-size: 0.85rem; color: #999; line-height: 1.8; margin-bottom: 2.2rem; max-width: 340px; }
+    .btn-light { display: inline-flex; align-items: center; gap: 0.6rem; background: white; color: var(--charcoal); padding: 0.9rem 2.2rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity 0.2s; }
+    .btn-light:hover { opacity: 0.85; }
+    .banner-right { background: #242424; display: flex; align-items: center; justify-content: center; position: relative; }
+    .banner-deco { width: 160px; height: 220px; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; position: relative; }
+    .banner-deco::before { content: ''; position: absolute; width: 100%; height: 100%; border: 1px solid #2e2e2e; top: 14px; left: 14px; }
+    .banner-deco i { font-size: 3.5rem; color: #4a4a4a; }
+
+    /* TRUST */
+    .trust { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 0.5px solid var(--light); border-bottom: 0.5px solid var(--light); }
+    .trust-item { padding: 2.2rem 1.5rem; text-align: center; border-right: 0.5px solid var(--light); }
+    .trust-item:last-child { border-right: none; }
+    .trust-item i { font-size: 24px; color: var(--accent); display: block; margin-bottom: 0.9rem; }
+    .trust-title { font-size: 0.82rem; font-weight: 500; margin-bottom: 0.3rem; }
+    .trust-sub { font-size: 0.75rem; color: var(--mid); }
+
+    /* NEWSLETTER */
+    .newsletter { padding: 5rem 3rem; text-align: center; background: #f2efe9; }
+    .newsletter h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; margin-bottom: 0.8rem; }
+    .newsletter p { font-size: 0.88rem; color: var(--mid); margin-bottom: 2rem; }
+    .nl-form { display: flex; max-width: 440px; margin: 0 auto; }
+    .nl-input { flex: 1; padding: 0.9rem 1.2rem; border: 1px solid var(--light); border-right: none; background: white; font-size: 0.85rem; font-family: 'DM Sans', sans-serif; outline: none; }
+    .nl-input::placeholder { color: #bbb; }
+    .nl-btn { padding: 0.9rem 1.6rem; background: var(--charcoal); color: white; border: none; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; white-space: nowrap; transition: background 0.2s; }
+    .nl-btn:hover { background: #333; }
+
+    /* FOOTER */
+    footer { background: var(--charcoal); color: white; padding: 4rem 3rem 2rem; }
+    .foot-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .foot-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1rem; }
+    .foot-desc { font-size: 0.8rem; color: #777; line-height: 1.8; max-width: 220px; }
+    .foot-socials { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .foot-socials a { color: #555; text-decoration: none; transition: color 0.2s; }
+    .foot-socials a:hover { color: white; }
+    .foot-socials i { font-size: 20px; }
+    .foot-col h4 { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: #666; margin-bottom: 1.2rem; }
+    .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .foot-col a { font-size: 0.82rem; color: #aaa; text-decoration: none; transition: color 0.2s; cursor: pointer; }
+    .foot-col a:hover { color: white; }
+    .foot-bottom { border-top: 0.5px solid #2a2a2a; padding-top: 1.8rem; display: flex; justify-content: space-between; align-items: center; }
+    .foot-copy { font-size: 0.75rem; color: #555; }
+    .foot-pay { display: flex; gap: 0.5rem; align-items: center; }
+    .pay-badge { background: #2a2a2a; color: #777; font-size: 0.65rem; letter-spacing: 0.08em; padding: 0.3rem 0.7rem; border-radius: 3px; text-transform: uppercase; }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--charcoal); color: white; padding: 0.9rem 1.6rem; font-size: 0.8rem; letter-spacing: 0.04em; opacity: 0; transition: opacity 0.3s; z-index: 999; pointer-events: none; }
+    .toast.show { opacity: 1; }
+
+    /* CART PANEL */
+    .cart-panel { position: fixed; top: 0; right: -420px; width: 400px; height: 100vh; background: white; z-index: 200; transition: right 0.35s ease; box-shadow: -4px 0 30px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
+    .cart-panel.open { right: 0; }
+    .cart-panel-head { padding: 1.8rem 1.5rem; border-bottom: 0.5px solid var(--light); display: flex; justify-content: space-between; align-items: center; }
+    .cart-panel-head h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 300; letter-spacing: 0.1em; }
+    .cart-close { background: none; border: none; cursor: pointer; font-size: 22px; color: var(--mid); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 1.5rem; }
+    .cart-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 0.5px solid var(--light); }
+    .cart-item-img { width: 70px; height: 90px; background: var(--light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cart-item-img i { font-size: 1.8rem; color: #ccc; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 0.85rem; margin-bottom: 0.3rem; }
+    .cart-item-price { font-size: 0.85rem; font-weight: 500; color: var(--mid); }
+    .cart-item-remove { background: none; border: none; color: var(--mid); cursor: pointer; font-size: 18px; transition: color 0.2s; }
+    .cart-item-remove:hover { color: #e24b4a; }
+    .cart-footer { padding: 1.5rem; border-top: 0.5px solid var(--light); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 1.2rem; font-size: 0.9rem; }
+    .cart-total strong { font-weight: 500; }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .overlay.show { opacity: 1; pointer-events: all; }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .nav-mobile-toggle { display: block; font-size: 22px; color: var(--mid); cursor: pointer; background: none; border: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 3rem 1.5rem; }
+      .hero-title { font-size: 2.8rem; }
+      .section { padding: 3rem 1.5rem; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); }
+      .banner { margin: 0 1.5rem 3rem; grid-template-columns: 1fr; }
+      .banner-right { display: none; }
+      .trust { grid-template-columns: repeat(2, 1fr); }
+      .foot-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .cart-panel { width: 100%; right: -100%; }
+    }
+    @media(max-width: 560px) {
+      .prod-grid { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-title { font-size: 2.2rem; }
+      .btn-outline { display: none; }
+      .foot-top { grid-template-columns: 1fr; }
+      .banner-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- PANIER -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-panel-head">
+    <h3>Mon panier</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-item">
+      <div class="cart-item-img"><i class="ti ti-dress"></i></div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">Robe Midi Wrap</div>
+        <div class="cart-item-price">59,00€</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeItem(this)"><i class="ti ti-trash"></i></button>
+    </div>
+    <div class="cart-item">
+      <div class="cart-item-img"><i class="ti ti-shirt"></i></div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">Blouse Lin Naturel</div>
+        <div class="cart-item-price">42,90€</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeItem(this)"><i class="ti ti-trash"></i></button>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">101,90€</strong></div>
+    <button class="btn-primary" style="width:100%;justify-content:center" onclick="showToast('Redirection vers le paiement...')">
+      Commander <i class="ti ti-arrow-right"></i>
+    </button>
+    <p style="font-size:0.72rem;color:var(--mid);text-align:center;margin-top:0.8rem">Livraison offerte dès 80€ · Retours gratuits</p>
+  </div>
+</div>
+
+<!-- BARRE PROMO -->
+<div class="promo-bar">✦ Livraison offerte dès 80€ · Retours gratuits 30 jours · Paiement sécurisé ✦</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">Épure</div>
+  <ul class="nav-links">
+    <li><a href="#nouveautes">Nouveautés</a></li>
+    <li><a href="#categories">Femme</a></li>
+    <li><a href="#categories">Homme</a></li>
+    <li><a href="#categories">Accessoires</a></li>
+    <li><a href="#promo" style="color:var(--accent)">Soldes</a></li>
+  </ul>
+  <div class="nav-right">
+    <i class="ti ti-search" title="Rechercher"></i>
+    <i class="ti ti-heart" title="Favoris"></i>
+    <div class="cart-wrap" onclick="openCart()" style="cursor:pointer">
+      <i class="ti ti-shopping-bag"></i>
+      <span class="cart-badge" id="cartCount">2</span>
+    </div>
+    <button class="nav-mobile-toggle"><i class="ti ti-menu-2"></i></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">Collection Printemps 2026</span>
+    <h1 class="hero-title">La mode,<br><em>redéfinie</em><br>pour vous.</h1>
+    <p class="hero-sub">Des pièces soigneusement sélectionnées, livrées directement chez vous. Qualité premium, prix accessibles.</p>
+    <div>
+      <a href="#nouveautes" class="btn-primary">Découvrir <i class="ti ti-arrow-right"></i></a>
+      <a href="#promo" class="btn-outline">Voir les soldes</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-shape"></div>
+    <div class="hero-visual">
+      <i class="ti ti-shirt"></i>
+      <p>Votre photo produit ici</p>
+    </div>
+    <div class="hero-badge">
+      <strong>+4 800</strong>
+      clients satisfaits
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories" style="padding-bottom:2rem">
+  <div class="section-header">
+    <h2 class="section-title">Nos catégories</h2>
+    <button class="see-all">Tout voir <i class="ti ti-arrow-right"></i></button>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card">
+      <div class="cat-img"><i class="ti ti-dress"></i></div>
+      <div class="cat-label"><div class="cat-name">Robes</div><div class="cat-count">42 articles</div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background:#dedad3"><i class="ti ti-shirt"></i></div>
+      <div class="cat-label"><div class="cat-name">Hauts & Tops</div><div class="cat-count">68 articles</div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background:#e4e0d8"><i class="ti ti-layout-bottombar"></i></div>
+      <div class="cat-label"><div class="cat-name">Pantalons</div><div class="cat-count">35 articles</div></div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-img" style="background:#dbd7cf"><i class="ti ti-backpack"></i></div>
+      <div class="cat-label"><div class="cat-name">Accessoires</div><div class="cat-count">54 articles</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOUVEAUTÉS -->
+<section class="section" id="nouveautes" style="padding-top:2.5rem">
+  <div class="section-header">
+    <h2 class="section-title">Nouveautés</h2>
+    <button class="see-all">Voir tout <i class="ti ti-arrow-right"></i></button>
+  </div>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div class="prod-img">
+        <span class="prod-badge-el">Nouveau</span>
+        <i class="ti ti-shirt"></i>
+        <div class="prod-overlay">
+          <button class="prod-btn" onclick="addToCart('Blouse Lin Naturel', '42,90€')">+ Panier</button>
+          <button class="prod-btn wish" id="w1" onclick="toggleWish('w1')"><i class="ti ti-heart"></i></button>
+        </div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Épure Studio</div>
+        <div class="prod-name">Blouse Lin Naturel</div>
+        <div class="prod-price"><span class="price-new">42,90€</span></div>
+        <div class="prod-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img" style="background:#dedad3">
+        <span class="prod-badge-el sale">-30%</span>
+        <i class="ti ti-dress"></i>
+        <div class="prod-overlay">
+          <button class="prod-btn" onclick="addToCart('Robe Midi Wrap', '59,00€')">+ Panier</button>
+          <button class="prod-btn wish" id="w2" onclick="toggleWish('w2')"><i class="ti ti-heart"></i></button>
+        </div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Épure Studio</div>
+        <div class="prod-name">Robe Midi Wrap</div>
+        <div class="prod-price"><span class="price-new">59,00€</span><span class="price-old">84,00€</span></div>
+        <div class="prod-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img" style="background:#e4e0d8">
+        <i class="ti ti-jacket"></i>
+        <div class="prod-overlay">
+          <button class="prod-btn" onclick="addToCart('Veste Oversize Crème', '78,50€')">+ Panier</button>
+          <button class="prod-btn wish" id="w3" onclick="toggleWish('w3')"><i class="ti ti-heart"></i></button>
+        </div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Épure Studio</div>
+        <div class="prod-name">Veste Oversize Crème</div>
+        <div class="prod-price"><span class="price-new">78,50€</span></div>
+        <div class="prod-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i><i class="ti ti-star"></i></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img" style="background:#e8e5de">
+        <span class="prod-badge-el">Coup de ♥</span>
+        <i class="ti ti-shoe"></i>
+        <div class="prod-overlay">
+          <button class="prod-btn" onclick="addToCart('Sandales Tressées', '64,00€')">+ Panier</button>
+          <button class="prod-btn wish" id="w4" onclick="toggleWish('w4')"><i class="ti ti-heart"></i></button>
+        </div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Épure Studio</div>
+        <div class="prod-name">Sandales Tressées</div>
+        <div class="prod-price"><span class="price-new">64,00€</span></div>
+        <div class="prod-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img" style="background:#dbd8d0">
+        <span class="prod-badge-el sale">-20%</span>
+        <i class="ti ti-coat"></i>
+        <div class="prod-overlay">
+          <button class="prod-btn" onclick="addToCart('Manteau Trench Beige', '112,00€')">+ Panier</button>
+          <button class="prod-btn wish" id="w5" onclick="toggleWish('w5')"><i class="ti ti-heart"></i></button>
+        </div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Épure Studio</div>
+        <div class="prod-name">Manteau Trench Beige</div>
+        <div class="prod-price"><span class="price-new">112,00€</span><span class="price-old">140,00€</span></div>
+        <div class="prod-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+      </div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-img" style="background:#e2dfd7">
+        <i class="ti ti-backpack"></i>
+        <div class="prod-overlay">
+          <button class="prod-btn" onclick="addToCart('Sac Tote Lin', '38,00€')">+ Panier</button>
+          <button class="prod-btn wish" id="w6" onclick="toggleWish('w6')"><i class="ti ti-heart"></i></button>
+        </div>
+      </div>
+      <div class="prod-info">
+        <div class="prod-brand">Épure Studio</div>
+        <div class="prod-name">Sac Tote Lin</div>
+        <div class="prod-price"><span class="price-new">38,00€</span></div>
+        <div class="prod-stars"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNIÈRE PROMO -->
+<div class="banner" id="promo">
+  <div class="banner-left">
+    <span class="banner-tag">Offre limitée</span>
+    <h2 class="banner-title">Soldes jusqu'à<br>−50% sur tout</h2>
+    <p class="banner-sub">Profitez de nos meilleures remises sur une sélection de pièces premium. Stocks limités, ne manquez pas ça.</p>
+    <button class="btn-light">Voir les soldes <i class="ti ti-arrow-right"></i></button>
+  </div>
+  <div class="banner-right">
+    <div class="banner-deco"><i class="ti ti-percentage"></i></div>
+  </div>
+</div>
+
+<!-- CONFIANCE -->
+<div class="trust">
+  <div class="trust-item">
+    <i class="ti ti-truck-delivery"></i>
+    <div class="trust-title">Livraison rapide</div>
+    <div class="trust-sub">3–5 jours ouvrés</div>
+  </div>
+  <div class="trust-item">
+    <i class="ti ti-rotate-clockwise"></i>
+    <div class="trust-title">Retours gratuits</div>
+    <div class="trust-sub">Sous 30 jours</div>
+  </div>
+  <div class="trust-item">
+    <i class="ti ti-shield-check"></i>
+    <div class="trust-title">Paiement sécurisé</div>
+    <div class="trust-sub">SSL & 3D Secure</div>
+  </div>
+  <div class="trust-item">
+    <i class="ti ti-headset"></i>
+    <div class="trust-title">Support client</div>
+    <div class="trust-sub">Lun–Sam, 9h–18h</div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Rejoignez la communauté</h2>
+  <p>Inscrivez-vous pour recevoir nos nouveautés, offres exclusives et conseils mode.</p>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Votre adresse email"/>
+    <button class="nl-btn" onclick="showToast('Merci ! Vous êtes inscrit(e) ✓')">S'inscrire</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-brand">Épure</div>
+      <p class="foot-desc">Une boutique de mode minimaliste et moderne. Pièces sélectionnées avec soin, livraison directe depuis nos partenaires.</p>
+      <div class="foot-socials">
+        <a href="#" title="Instagram"><i class="ti ti-brand-instagram"></i></a>
+        <a href="#" title="TikTok"><i class="ti ti-brand-tiktok"></i></a>
+        <a href="#" title="Pinterest"><i class="ti ti-brand-pinterest"></i></a>
+        <a href="#" title="Facebook"><i class="ti ti-brand-facebook"></i></a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="#nouveautes">Nouveautés</a></li>
+        <li><a href="#categories">Femme</a></li>
+        <li><a href="#categories">Homme</a></li>
+        <li><a href="#categories">Accessoires</a></li>
+        <li><a href="#promo">Soldes</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Aide</h4>
+      <ul>
+        <li><a href="#">Mon compte</a></li>
+        <li><a href="#">Mes commandes</a></li>
+        <li><a href="#">Livraison</a></li>
+        <li><a href="#">Retours</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Blog mode</a></li>
+        <li><a href="#">CGV</a></li>
+        <li><a href="#">Confidentialité</a></li>
+        <li><a href="#">Mentions légales</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-copy">© 2026 Épure · Tous droits réservés</span>
+    <div class="foot-pay">
+      <span class="pay-badge">Visa</span>
+      <span class="pay-badge">Mastercard</span>
+      <span class="pay-badge">PayPal</span>
+      <span class="pay-badge">Apple Pay</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  var cartCount = 2;
+  var cartItems = [
+    {name:'Robe Midi Wrap', price:59.00},
+    {name:'Blouse Lin Naturel', price:42.90}
+  ];
+
+  function openCart(){
+    document.getElementById('cartPanel').classList.add('open');
+    document.getElementById('overlay').classList.add('show');
+  }
+  function closeCart(){
+    document.getElementById('cartPanel').classList.remove('open');
+    document.getElementById('overlay').classList.remove('show');
+  }
+  function addToCart(name, price){
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    var priceNum = parseFloat(price.replace(',','.'));
+    cartItems.push({name:name, price:priceNum});
+    renderCart();
+    showToast('"' + name + '" ajouté au panier');
+  }
+  function removeItem(btn){
+    var item = btn.closest('.cart-item');
+    var idx = Array.from(document.querySelectorAll('.cart-item')).indexOf(item);
+    cartItems.splice(idx, 1);
+    cartCount = Math.max(0, cartCount - 1);
+    document.getElementById('cartCount').textContent = cartCount;
+    renderCart();
+  }
+  function renderCart(){
+    var html = '';
+    var icons = ['ti-dress','ti-shirt','ti-jacket','ti-shoe','ti-coat','ti-backpack'];
+    cartItems.forEach(function(item, i){
+      html += '<div class="cart-item">'
+        + '<div class="cart-item-img"><i class="ti ' + icons[i % icons.length] + '"></i></div>'
+        + '<div class="cart-item-info">'
+        + '<div class="cart-item-name">' + item.name + '</div>'
+        + '<div class="cart-item-price">' + item.price.toFixed(2).replace('.',',') + '€</div>'
+        + '</div>'
+        + '<button class="cart-item-remove" onclick="removeItem(this)"><i class="ti ti-trash"></i></button>'
+        + '</div>';
+    });
+    document.getElementById('cartItems').innerHTML = html;
+    var total = cartItems.reduce(function(s,i){return s+i.price;},0);
+    document.getElementById('cartTotal').textContent = total.toFixed(2).replace('.',',') + '€';
+  }
+  function toggleWish(id){
+    var el = document.getElementById(id);
+    el.classList.toggle('active');
+    showToast(el.classList.contains('active') ? 'Ajouté aux favoris ♥' : 'Retiré des favoris');
+  }
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');}, 2400);
+  }
+</script>
+</body>
+</html>
